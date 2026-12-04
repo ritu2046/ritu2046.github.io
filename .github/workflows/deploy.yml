@@ -1,0 +1,196 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Confirm publication of the approved portfolio
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'ritu2046/ritu2046.github.io' && github.ref == 'refs/heads/main' && inputs.publish == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      pages: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24.18.1'
+          package-manager-cache: false
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate and prepare production artifact
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import crypto from 'node:crypto';
+
+          const site = 'https://ritu2046.github.io/';
+
+          const pages = [
+            'index.html',
+            'projects/ehr-workflow-analysis/index.html',
+            'projects/bcma-evaluation-plan/index.html',
+            'projects/healthcare-it-project-planning/index.html'
+          ];
+
+          function check(ok, message) {
+            if (!ok) throw new Error(message);
+          }
+
+          function hash(file) {
+            return crypto.createHash('sha256')
+              .update(fs.readFileSync(file)).digest('hex');
+          }
+
+          function walk(dir, prefix = '') {
+            const files = [];
+            for (const name of fs.readdirSync(dir)) {
+              const full = path.join(dir, name);
+              const rel = prefix + name;
+              const stat = fs.lstatSync(full);
+
+              check(!stat.isSymbolicLink(), 'Unexpected link');
+              check(!name.startsWith('.'), 'Unexpected hidden file');
+
+              if (stat.isDirectory()) {
+                files.push(...walk(full, rel + '/'));
+              } else {
+                check(stat.isFile(), 'Unexpected file type');
+                files.push(rel);
+              }
+            }
+            return files;
+          }
+
+          const files = walk('dist');
+          const html = files.filter(f => f.endsWith('.html')).sort();
+
+          check(JSON.stringify(html) ===
+            JSON.stringify([...pages].sort()), 'Unexpected HTML entries');
+
+          check(!files.some(f => /\.(map|docx?|zip|log)$/i.test(f)),
+            'Unexpected artifact type');
+
+          const pdf = 'assets/documents/Ritu_Adhikari_Nursing_Informatics_Resume.pdf';
+
+          check(files.filter(f => /\.pdf$/i.test(f)).length === 1,
+            'Unexpected PDF inventory');
+
+          check(hash(path.join('dist', pdf)) ===
+            '77b838eb6acf74af21fea29152af086386ef16c4b1fb0245287da8289840c302',
+            'Resume fingerprint mismatch');
+
+          check(hash('dist/social-preview.png') ===
+            '54c955b76228e8030fd4a040f34c1009fb24e146d46f9bee0e03b4329e781832',
+            'Social preview fingerprint mismatch');
+
+          check(hash('dist/sitemap.xml') ===
+            '72d7cdc8279f02fb9338748358053e2ae560b7d215ba5033b3cb91948893b951',
+            'Sitemap fingerprint mismatch');
+
+          check(hash('dist/robots.txt') ===
+            '3b08ac4349a553e4bde0483c139f58c1121dea6950a655868c38dfc6d884cefb',
+            'Robots fingerprint mismatch');
+
+          const noindex = '<meta name="robots" content="noindex, nofollow" />';
+          const index = '<meta name="robots" content="index, follow" />';
+
+          const prepared = new Map();
+
+          for (const page of pages) {
+            const file = path.join('dist', page);
+            const text = fs.readFileSync(file, 'utf8');
+            const url = site + page.replace(/index\.html$/, '');
+
+            check(text.split(noindex).length === 2,
+              'Unexpected robots metadata: ' + page);
+
+            check(text.includes('rel="canonical" href="' + url + '"'),
+              'Incorrect canonical URL: ' + page);
+
+            check(text.includes('property="og:url" content="' + url + '"'),
+              'Incorrect Open Graph URL: ' + page);
+
+            check(text.includes(site + 'social-preview.png'),
+              'Incorrect social preview: ' + page);
+
+            prepared.set(file, text.replace(noindex, index));
+          }
+
+          for (const [file, text] of prepared) {
+            fs.writeFileSync(file, text);
+
+            check(fs.readFileSync(file, 'utf8') === text,
+              'Artifact preparation failed');
+
+            console.log('PASS: ' + file);
+          }
+
+          for (const page of pages) {
+            check(fs.readFileSync(page, 'utf8').includes(noindex),
+              'Source indexing protection changed');
+          }
+
+          console.log('PASS: Production artifact validation');
+          console.log('Approved HTML pages: 4/4');
+          console.log('Approved resume: PASS');
+          console.log('Source indexing protection: 4/4');
+          NODE
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

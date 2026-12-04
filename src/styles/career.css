@@ -1,0 +1,74 @@
+/* Clinical Elegance — Source 128, sections 06.08–06.10 */
+.career-section {
+  --career-role-size: 1.3125rem;
+  padding-block: var(--section-padding);
+  background: var(--color-white);
+}
+.career-section--canvas { background: var(--color-canvas); }
+.career-section__heading { margin-block-end: var(--heading-gap); }
+.career-eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-meta);
+  letter-spacing: var(--tracking-eyebrow);
+}
+.career-introduction { margin-block-start: var(--space-4); max-inline-size: var(--narrative-measure); }
+.career-card {
+  min-inline-size: 0;
+  padding: var(--card-padding);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  overflow-wrap: break-word;
+}
+.career-card > :last-child, .career-pale > :last-child,
+.career-job__identity > :last-child, .career-job__details > :last-child { margin-block-end: 0; }
+.career-pale { padding: var(--card-padding); border-radius: var(--radius-card); background: var(--color-teal-pale); }
+.career-final-panel { margin-block-start: var(--component-gap); }
+.career-final-panel h3 { margin-block-end: var(--space-4); }
+.career-final-panel p { max-inline-size: var(--narrative-measure); }
+.career-highlights-group h3, .career-category > h3 { margin-block-end: var(--space-4); }
+.career-highlights, .career-jobs, .career-skill-grid, .career-two-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+}
+.career-highlights { list-style: none; margin: 0; padding: 0; }
+.career-highlights li { display: flex; flex-direction: column; gap: var(--space-2); }
+.career-highlight-value { color: var(--color-heading, #17324A); font-size: var(--career-role-size); line-height: 1.35; }
+.career-highlights span, .career-meta { color: var(--color-text-secondary); font-size: var(--font-size-meta); line-height: var(--line-height-meta); }
+.career-jobs { margin-block-start: var(--component-gap); }
+.career-job { display: grid; gap: var(--component-gap); grid-template-columns: minmax(0, 1fr); }
+.career-job__identity, .career-job__details { min-inline-size: 0; }
+.career-accent { border-inline-start: 4px solid var(--color-primary); }
+.career-role-title { font-size: var(--career-role-size); line-height: 1.35; font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+.career-organization { font-weight: var(--font-weight-semibold); margin-block-end: var(--space-2); }
+.career-label { font-size: 1rem; line-height: 1.5; font-weight: var(--font-weight-semibold); margin: 0 0 var(--space-3); }
+.career-list { margin: 0 0 var(--paragraph-gap); padding-inline-start: var(--space-6); }
+.career-list li + li { margin-block-start: var(--space-2); }
+.career-competencies { font-size: var(--font-size-meta); line-height: var(--line-height-meta); margin-block-start: var(--space-4); }
+.career-category + .career-category { margin-block-start: var(--component-gap); }
+.career-card-title { font-size: var(--font-size-card-title); line-height: var(--line-height-card-title); margin: 0 0 var(--space-3); font-weight: var(--font-weight-semibold); }
+.career-skill--clinical { background: var(--color-canvas); border-block-start: 3px solid var(--color-primary); }
+.career-skill-list { font-size: .9375rem; line-height: 1.6; }
+.career-degree .career-label { margin-block-start: var(--space-4); }
+.career-academic-result { margin-block: var(--space-4); font-weight: var(--font-weight-medium); }
+.career-degree + .career-two-grid { margin-block-start: var(--card-gap); }
+.career-license { border-inline-start: 4px solid var(--color-success, #166044); }
+.career-license-status { color: var(--color-success, #166044); font-weight: var(--font-weight-semibold); }
+@media (min-width: 768px) {
+  .career-section { --career-role-size: 1.4375rem; }
+  .career-highlights, .career-skill-grid, .career-two-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .career-course-grid { columns: 2; column-gap: var(--component-gap); }
+  .career-course-grid li { break-inside: avoid; }
+}
+@media (min-width: 1024px) {
+  .career-section { --career-role-size: 1.5rem; }
+  .career-highlights { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .career-job { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+}
+@media (min-width: 1200px) {
+  .career-skill-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

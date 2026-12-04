@@ -1,0 +1,164 @@
+/* Clinical Elegance — global CSS foundation */
+
+/* Box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Document foundation */
+html {
+  font-size: 100%;
+  color-scheme: light;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  overflow-wrap: break-word;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--color-heading);
+}
+
+h1 {
+  font-size: var(--font-size-case-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-hero);
+  letter-spacing: var(--tracking-section);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-h2);
+  letter-spacing: var(--tracking-section);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-h3);
+  letter-spacing: var(--tracking-subsection);
+}
+
+.hero-title {
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-hero);
+  letter-spacing: var(--tracking-hero);
+}
+
+/* Paragraphs */
+p {
+  margin: 0 0 var(--paragraph-gap);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Links */
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* Responsive media */
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Native controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+  font-size: var(--font-size-input);
+  line-height: 1.5;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Keyboard accessibility */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.on-navy :focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Reusable layout containers */
+.container {
+  width: calc(100% - var(--page-gutter) - var(--page-gutter));
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.container--focused {
+  max-width: var(--container-focused);
+}
+
+.container--narrative {
+  max-width: var(--container-narrative);
+}
+
+.container--compact {
+  max-width: var(--container-compact);
+}
+
+.narrative {
+  max-width: var(--narrative-measure);
+  font-size: var(--font-size-narrative);
+  line-height: var(--line-height-narrative);
+}
+
+/* Windows high-contrast support */
+@media (forced-colors: active) {
+  :focus-visible,
+  .on-navy :focus-visible {
+    outline-color: Highlight;
+  }
+}

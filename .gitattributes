@@ -1,0 +1,5 @@
+# Preserve validated dependency lockfile line endings
+package-lock.json text eol=lf
+
+# Preserve original Inter license bytes
+public/licenses/Inter-OFL-1.1.txt -text

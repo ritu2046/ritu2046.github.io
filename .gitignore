@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+
+# Generated builds and caches
+dist/
+dist-ssr/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+*.map
+
+# Environment variables and credentials
+.env
+.env.*
+.npmrc
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Private project records and evidence
+private/
+_private/
+evidence/
+coursework/
+transcripts/
+credentials/
+backups/
+*PRIVATE*
+*private*
+*.doc
+*.docx
+*.pdf
+# Only the approved public-facing résumé asset is eligible for tracking.
+!/public/assets/documents/Ritu_Adhikari_Nursing_Informatics_Resume.pdf
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.zip
+*.7z
+*.pod
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

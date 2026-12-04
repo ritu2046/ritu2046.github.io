@@ -1,0 +1,192 @@
+/* Clinical Elegance — approved design system */
+
+:root {
+  /* Color palette */
+  --color-navy: #17324A;
+  --color-teal: #086A6A;
+  --color-teal-dark: #075455;
+  --color-canvas: #F7FAFA;
+  --color-white: #FFFFFF;
+  --color-teal-pale: #E8F3F1;
+  --color-slate: #334155;
+  --color-muted: #526476;
+  --color-control-border: #788C96;
+  --color-border: #D7E3E5;
+  --color-focus: #1D4ED8;
+  --color-success: #166044;
+  --color-error: #A1262F;
+
+  /* Semantic colors */
+  --color-background: var(--color-canvas);
+  --color-surface: var(--color-white);
+  --color-heading: var(--color-navy);
+  --color-text: var(--color-slate);
+  --color-text-secondary: var(--color-muted);
+  --color-primary: var(--color-teal);
+  --color-primary-hover: var(--color-teal-dark);
+  --color-on-primary: var(--color-white);
+  --color-on-navy: var(--color-white);
+
+  /* Typography */
+  --font-family: 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-hero: clamp(
+    2.125rem,
+    calc(1.75rem + 1.6667vw),
+    3.25rem
+  );
+
+  --font-size-headline: 1.125rem;
+  --font-size-h2: 1.625rem;
+  --font-size-h3: 1.3125rem;
+  --font-size-card-title: 1.125rem;
+  --font-size-hero-intro: 1rem;
+  --font-size-body: 1rem;
+  --font-size-narrative: 1rem;
+  --font-size-navigation: 0.9375rem;
+  --font-size-button: 0.9375rem;
+  --font-size-eyebrow: 0.75rem;
+  --font-size-meta: 0.875rem;
+  --font-size-input: 1rem;
+  --font-size-case-title: 1.875rem;
+  --font-size-competency: 0.9375rem;
+  --font-size-focus-area: 0.875rem;
+
+  /* Line heights */
+  --line-height-hero: 1.15;
+  --line-height-headline: 1.45;
+  --line-height-h2: 1.25;
+  --line-height-h3: 1.35;
+  --line-height-card-title: 1.35;
+  --line-height-body: 1.7;
+  --line-height-narrative: 1.75;
+  --line-height-control: 1.4;
+  --line-height-meta: 1.5;
+  --line-height-competency: 1.6;
+
+  /* Letter spacing */
+  --tracking-hero: -0.025em;
+  --tracking-section: -0.02em;
+  --tracking-subsection: -0.01em;
+  --tracking-eyebrow: 0.08em;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Container widths */
+  --container-max: 1280px;
+  --container-focused: 960px;
+  --container-narrative: 760px;
+  --container-compact: 640px;
+  --narrative-measure: 70ch;
+
+  /* Mobile defaults */
+  --page-gutter: 16px;
+  --grid-columns: 4;
+  --grid-gap: 16px;
+  --section-padding: 64px;
+  --hero-padding: 48px;
+  --heading-gap: 24px;
+  --card-padding: 20px;
+  --card-gap: 16px;
+  --component-gap: 24px;
+  --paragraph-gap: 16px;
+  --action-gap: 12px;
+  --field-gap: 20px;
+
+  /* Borders and corners */
+  --border-width: 1px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  /* Accessibility */
+  --target-min: 44px;
+  --control-height: 48px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+}
+
+/* Mobile gutter adjustments */
+@media (min-width: 360px) {
+  :root {
+    --page-gutter: 20px;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --page-gutter: 24px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: 32px;
+    --grid-columns: 8;
+    --grid-gap: 20px;
+    --section-padding: 80px;
+    --hero-padding: 64px;
+    --heading-gap: 32px;
+    --card-padding: 24px;
+    --card-gap: 20px;
+    --component-gap: 32px;
+
+    --font-size-headline: 1.25rem;
+    --font-size-h2: 1.875rem;
+    --font-size-h3: 1.4375rem;
+    --font-size-card-title: 1.1875rem;
+    --font-size-hero-intro: 1.0625rem;
+    --font-size-narrative: 1.0625rem;
+    --font-size-case-title: 2.25rem;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  :root {
+    --page-gutter: 40px;
+    --grid-columns: 12;
+    --grid-gap: 24px;
+    --section-padding: 96px;
+    --hero-padding: 80px;
+    --heading-gap: 40px;
+    --card-padding: 28px;
+    --card-gap: 24px;
+    --component-gap: 48px;
+    --field-gap: 24px;
+
+    --font-size-headline: 1.375rem;
+    --font-size-h2: 2.125rem;
+    --font-size-h3: 1.5rem;
+    --font-size-card-title: 1.25rem;
+    --font-size-hero-intro: 1.125rem;
+    --font-size-case-title: 2.5rem;
+  }
+}
+
+/* Wide desktop */
+@media (min-width: 1280px) {
+  :root {
+    --page-gutter: 48px;
+  }
+}

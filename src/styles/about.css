@@ -1,0 +1,146 @@
+/* Clinical Elegance — Source 128, section 06.06 */
+
+.about {
+  background: var(--color-canvas);
+}
+
+.about__value {
+  padding-block: var(--space-10);
+  background: var(--color-teal-pale);
+  text-align: center;
+}
+
+.about__eyebrow,
+.about__focus-label {
+  margin: 0 0 var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-meta);
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.about__value-heading {
+  color: var(--color-heading);
+}
+
+.about__value-description {
+  margin: var(--space-4) auto 0;
+  max-inline-size: var(--narrative-measure);
+  color: var(--color-text);
+  font-size: var(--font-size-narrative);
+  line-height: var(--line-height-narrative);
+}
+
+.about__main {
+  padding-block: var(--section-padding);
+  background: var(--color-canvas);
+}
+
+.about__heading {
+  margin-block-end: var(--heading-gap);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--component-gap);
+  align-items: start;
+}
+
+.about__biography,
+.about__profile {
+  min-inline-size: 0;
+}
+
+.about__biography-heading {
+  margin-block-end: var(--space-5);
+}
+
+.about__biography .narrative {
+  max-inline-size: var(--narrative-measure);
+}
+
+.about__biography p {
+  margin-block-end: var(--paragraph-gap);
+}
+
+.about__biography p:last-child {
+  margin-block-end: 0;
+}
+
+.about__profile {
+  padding: var(--card-padding);
+  background: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-block-start: 3px solid var(--color-primary);
+  border-radius: var(--radius-panel);
+}
+
+.about__profile-areas {
+  margin: var(--space-5) 0 0;
+}
+
+.about__profile-area + .about__profile-area {
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start:
+    var(--border-width) solid var(--color-border);
+}
+
+.about__profile-area dt {
+  color: var(--color-heading);
+  font-size: var(--font-size-card-title);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-card-title);
+}
+
+.about__profile-area dd {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.about__focus {
+  margin-block-start: var(--component-gap);
+  padding: var(--card-padding);
+  background: var(--color-teal-pale);
+  border-radius: var(--radius-card);
+}
+
+.about__focus-label {
+  margin-block-end: var(--space-2);
+}
+
+.about__focus-description {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: var(--font-size-focus-area);
+  line-height: var(--line-height-body);
+}
+
+@media (min-width: 768px) {
+  .about__value {
+    padding-block: var(--space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .about__value {
+    padding-block: var(--space-16);
+  }
+
+  .about__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap);
+  }
+
+  .about__biography {
+    grid-column: span 7;
+  }
+
+  .about__profile {
+    grid-column: span 5;
+  }
+}

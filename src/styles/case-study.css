@@ -1,0 +1,98 @@
+/* Clinical Elegance — Source 128, section 06.07 */
+.case-study {
+  --case-section-gap: var(--space-8);
+  padding-block: var(--section-padding);
+}
+
+.case-study__back {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+}
+
+.case-study__header { margin-block: var(--space-4) var(--case-section-gap); }
+
+.case-study__context {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+  font-weight: var(--font-weight-medium);
+}
+
+.case-study__focus { margin: var(--space-4) 0 0; }
+
+.case-study__body {
+  display: grid;
+  gap: var(--case-section-gap);
+  max-inline-size: var(--narrative-measure);
+}
+
+.case-study__section { min-inline-size: 0; }
+.case-study__section h2 { margin-block-end: var(--space-4); }
+.case-study__section p:last-child { margin-block-end: 0; }
+
+.case-study__section ul {
+  margin: 0 0 var(--paragraph-gap);
+  padding-inline-start: var(--space-6);
+}
+
+.case-study__section li + li { margin-block-start: var(--space-2); }
+
+.case-study__limits {
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-teal-pale);
+}
+
+.case-study__focus-areas {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+
+.case-study__related {
+  margin-block-start: var(--case-section-gap);
+  padding-block-start: var(--case-section-gap);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+.case-study__related-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+  padding: 0;
+  margin: var(--space-4) 0 0;
+  list-style: none;
+}
+
+.case-study__related-grid li {
+  min-inline-size: 0;
+  display: flex;
+  background: var(--color-white);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.case-study__related-grid a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding: var(--space-4);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-medium);
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .case-study { --case-section-gap: var(--space-9); }
+  .case-study__related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .case-study { --case-section-gap: var(--space-10); }
+  .case-study__related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

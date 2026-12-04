@@ -1,0 +1,100 @@
+/* Clinical Elegance — Source 128, section 06.07 */
+.projects {
+  padding-block: var(--section-padding);
+  background: var(--color-white);
+}
+
+.projects__heading { margin-block-end: var(--heading-gap); }
+
+.projects__eyebrow {
+  margin: 0 0 var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-size-eyebrow);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-meta);
+  letter-spacing: var(--tracking-eyebrow);
+}
+
+.projects__introduction { margin-block-start: var(--space-4); }
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--card-gap);
+  align-items: stretch;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: var(--card-padding);
+  background: var(--color-canvas);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.project-card__number,
+.project-card__context,
+.project-card__focus {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-meta);
+  line-height: var(--line-height-meta);
+}
+
+.project-card__number {
+  margin: 0 0 var(--space-2);
+  font-weight: var(--font-weight-semibold);
+}
+
+.project-card__context { margin: 0 0 var(--space-3); }
+
+.project-card__title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-card-title);
+  line-height: var(--line-height-card-title);
+}
+
+.project-card__summary {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.project-card__focus { margin-block-end: var(--space-4); }
+
+.project-card__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  margin-block-start: auto;
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.project-card__link:hover,
+.project-card__link:focus-visible,
+.project-card__link:active { color: var(--color-primary-hover); }
+
+.projects__transparency {
+  margin-block-start: var(--component-gap);
+  padding: var(--card-padding);
+  border-radius: var(--radius-card);
+  background: var(--color-teal-pale);
+}
+
+.projects__transparency p {
+  margin: var(--space-3) 0 0;
+  max-inline-size: var(--narrative-measure);
+}
+
+@media (min-width: 768px) {
+  .projects__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .projects__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
