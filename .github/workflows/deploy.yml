@@ -111,7 +111,7 @@ jobs:
             'Unexpected PDF inventory');
 
           check(hash(path.join('dist', pdf)) ===
-            '77b838eb6acf74af21fea29152af086386ef16c4b1fb0245287da8289840c302',
+            '3ca17f05986b7ca2a45f5e45030b52c4c0a9c84788913d912a0f2be66f417a19',
             'Resume fingerprint mismatch');
 
           check(hash('dist/social-preview.png') ===
