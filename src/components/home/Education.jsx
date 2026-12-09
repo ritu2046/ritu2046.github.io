@@ -17,7 +17,17 @@ export default function Education() {
             <article className="career-card career-degree"><h4 className="career-role-title">{"Proficiency Certificate in Nursing (PCL)"}</h4><p className="career-meta">{"Manipal College of Medical Sciences | Pokhara, Nepal | 2008"}</p><p>{"Completed a three-year nursing education program combining theoretical instruction with clinical training in nursing fundamentals, adult nursing, community health, and patient care. This education established the clinical foundation for my professional nursing career and continued academic development."}</p></article>
           </div>
         </div>
-        <div className="career-category"><h3>{"Professional Licensure"}</h3><article className="career-card career-license"><h4 className="career-role-title">{"Registered Nurse (RN)"}</h4><p className="career-license-status">{"North Carolina | Active Multistate License | United States"}</p></article></div>
+        <div className="career-category">
+          <h3>{"Professional Licensure & Certifications"}</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 'var(--card-gap)' }}>
+            <article className="career-card career-license"><h4 className="career-role-title">{"Registered Nurse (RN)"}</h4><p className="career-license-status">{"North Carolina | Active Multistate License | United States"}</p></article>
+            <article className="career-card career-license">
+              <h4 className="career-role-title">{"Advanced Cardiovascular Life Support (ACLS) Provider"}</h4>
+              <p className="career-organization">{"American Heart Association (AHA)"}</p>
+              <p className="career-meta">{"Issued: October 2025 | Renewal due: October 2027"}</p>
+            </article>
+          </div>
+        </div>
         <div className="career-category"><h3>{"Honors & Recognition"}</h3><div className="career-two-grid"><article className="career-card career-honor"><h4 className="career-card-title">{"Omega Nu Lambda National Honor Society"}</h4><p className="career-meta">{"Walden University · Alpha Zeta Chapter | 2025"}</p></article><article className="career-card career-honor"><h4 className="career-card-title">{"Sigma Theta Tau International Honor Society of Nursing"}</h4><p className="career-meta">{"Historical Membership | 2018"}</p></article><article className="career-card career-honor"><h4 className="career-card-title">{"Nepalese American Nurses Association"}</h4><p className="career-meta">{"Certificate of Achievement | 2018"}</p></article><article className="career-card career-honor"><h4 className="career-card-title">{"National Society of Collegiate Scholars (NSCS)"}</h4><p className="career-meta">{"Lifetime Member · Lehman College Chapter | 2017"}</p></article></div></div>
       </div>
     </section>
