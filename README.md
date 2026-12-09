@@ -136,6 +136,19 @@ Before publication, verify approved content, static assets, canonical URLs, page
 
 Repository README-only corrections do not require website redeployment.
 
+## Release History
+
+The current deployed production version is **V1.0.3**.
+
+| Production version | Deployment date | Résumé version | Description |
+|---|---|---|---|
+| [V1.0.0](https://github.com/ritu2046/ritu2046.github.io/tree/v1.0.0) | December 4, 2026 | V1.5 | Initial authorized production release |
+| [V1.0.1](https://github.com/ritu2046/ritu2046.github.io/tree/v1.0.1) | December 4, 2026 | V1.5 | Development dependency security maintenance |
+| [V1.0.2](https://github.com/ritu2046/ritu2046.github.io/tree/v1.0.2) | December 5, 2026 | V1.6 | Résumé portfolio link enhancement and deployment fingerprint alignment |
+| [V1.0.3](https://github.com/ritu2046/ritu2046.github.io/tree/v1.0.3) | December 8, 2026 | V1.8 | Verified ACLS credential enhancement and approved résumé update |
+
+The four annotated Git tags were created and published retrospectively on December 9, 2026, to identify these historical production deployments. Tag creation did not trigger a new production deployment, and no GitHub Releases were created.
+
 ## Privacy and Content Maintenance
 
 The portfolio contains only approved professional information, appropriately generalized clinical content and authorized academic project material.
