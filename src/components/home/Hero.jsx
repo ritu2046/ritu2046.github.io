@@ -1,5 +1,5 @@
 import '../../styles/hero.css'
-import portrait from '../../assets/images/ritu-adhikari-portrait.png'
+import portrait from '../../assets/images/ritu-adhikari-portrait.webp'
 import { homeHref, resumeHref } from '../../utils/paths.js'
 
 const professionalFocus = [
@@ -94,7 +94,7 @@ export default function Hero() {
               <img
                 className="hero__portrait-image"
                 src={portrait}
-                alt="AI-assisted portrait of Ritu Adhikari in graduation attire."
+                alt="AI-assisted professional portrait of Ritu Adhikari."
                 width={560}
                 height={560}
               />
